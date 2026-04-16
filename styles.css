@@ -1,0 +1,14 @@
+body{
+    text-align: center;
+    background-color: rgb(242, 196, 111);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif
+}
+
+div {
+    vertical-align: middle;
+    border-style: groove;
+}
+
+form {
+    border-radius: 50px;
+}

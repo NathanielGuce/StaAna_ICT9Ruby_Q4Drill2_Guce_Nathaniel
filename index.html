@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="styles.css" rel="stylesheet"> 
+	<title>Q4 Drill 2</title>
+</head>
+<body>
+    <h1>Heat index Checker</h1>
+    <div>
+        <form>
+            <label for="Celcius">Celcius (degrees)</label><br>
+            <input type="number" id="celcius" placeholder="how's the temp?"><br><br>
+            <label for="Celcius">Humidity (percentage)</label><br>
+            <input type="number" id="humidity" placeholder="how wet is it there?"><br><br>
+            <button type="button" onclick="calculate()">Calculate</button><br>
+            <p id="change">The heat in your area is:</p>
+        </form>
+    </div>
+
+
+    <script>
+        function calculate(){
+            let celcius = parseFloat(document.getElementById("celcius").value);
+            let humidity = parseFloat(document.getElementById("humidity").value);
+            let HI = celcius + (0.33 * humidity) - 4;
+            let status = "";
+
+            switch(true) {
+                case (HI <= 27):
+                    status = "Brrr cold, nice. ";
+                    break;
+                case (HI <= 32):
+                    status = "Luke Skywalker warm. ";
+                    break;
+                case (HI <= 37):
+                    status = "Heated Pan. ";
+                    break;
+                case (HI <= 41):
+                    status = "Burning Pan. ";
+                    break;
+                default:
+                    status = "GET OUT OF THERE. ";
+                }
+            document.getElementById("change").innerText = "Status: " + status + "Temp: " + HI;
+        }
+    </script>
+</body>
+</html>
